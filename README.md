@@ -13,7 +13,7 @@
 
 ## 安装
 
-1. 到 Release 下载 zip 解压
+1. 点仓库右上角 **Code → Download ZIP** 下载解压（或者用 Release 里的包）
 2. 右键 `install.ps1` → **使用 PowerShell 运行**
 3. 重启 DSH，右下角出现「壁纸」按钮
 
