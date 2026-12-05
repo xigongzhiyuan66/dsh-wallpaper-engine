@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wallpaper Engine background",
+    "description": "Uses a Wallpaper Engine library as the background of the DSH web client: video wallpapers loop, web wallpapers run in a frame with their own settings, scene wallpapers show their preview. Includes a picker, a watch mode and a pixel font.",
+    "detail": "docs/DETAIL.md"
+  }
+}
