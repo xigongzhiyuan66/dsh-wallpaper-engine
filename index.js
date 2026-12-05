@@ -105,6 +105,7 @@ const DEFAULTS = {
   webWallpaperId: '', // a Wallpaper Engine web wallpaper rendered in an iframe
   imageWallpaperId: '', // a scene wallpaper shown as its static preview
   hiddenWallpapers: [], // ids the picker keeps out of the list
+  sceneEnabled: false, // scene wallpapers only have a tiny preview; off by default
   maxSourceMB: 40,
   ffmpegPath: findFfmpeg(),
   transcode: { width: 1440, height: 810, fps: 30, seconds: 20, startAt: 8, crf: 31 },
@@ -514,6 +515,9 @@ function libraryItems(config) {
       }
       const item = readProject(dir)
       if (!item || seen.has(item.id)) continue
+      // Scene wallpapers can only be shown as their low-resolution preview, so
+      // they stay out of the list unless someone opts in explicitly.
+      if (item.type === 'scene' && !config.sceneEnabled) continue
       seen.add(item.id)
       out.push({
         id: item.id,
@@ -1617,7 +1621,7 @@ function pickerScript() {
           '<button data-filter="all" class="on">全部 ' + total + '</button>' +
           '<button data-filter="video">视频 ' + count.video + '</button>' +
           '<button data-filter="web">网页 ' + count.web + '</button>' +
-          '<button data-filter="scene">场景 ' + count.scene + '</button>' +
+          (count.scene > 0 ? '<button data-filter="scene">场景 ' + count.scene + '</button>' : '') +
           '<button data-filter="hidden">已移出 ' + hiddenCount + '</button>' +
         '</div>' +
         '<div class="dshp-note" id="dshp-note">点一张就换；右上角 &#215; 是移出列表，可以在「已移出」里恢复</div>' +
