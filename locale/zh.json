@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "壁纸引擎背景",
+    "description": "把壁纸引擎（Wallpaper Engine）的壁纸铺到 DSH 网页客户端背后：视频壁纸轮播、网页壁纸带参数面板、场景壁纸显示预览图。自带选片面板、欣赏模式和像素字体。",
+    "detail": "docs/DETAIL.md"
+  }
+}
